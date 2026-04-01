@@ -1,12 +1,15 @@
 # Talmud Word Index
 
-This workspace downloads the Babylonian Talmud from `sefaria.org` using the Hebrew `Wikisource Talmud Bavli` version and builds a compressed hashed word index keyed to tractate, page, and line.
+This workspace downloads the Babylonian Talmud from `sefaria.org` using the Hebrew `Wikisource Talmud Bavli` version and builds a compressed hashed word index keyed to tractate, page, and line. The app runtime is now Node-based and deployable to Vercel.
 
 ## Files
 
 - `build_sefaria_talmud_index.py`: downloader + index builder
 - `search_talmud.py`: ordered multi-word proximity search CLI
-- `web_app.py`: tiny local web API + browser page
+- `server.js`: tiny local Node web server
+- `api/search.js`: Vercel Node API route
+- `lib/search.js`: Node search engine over the compressed SQLite index
+- `public/index.html`: browser UI
 - `data/raw/`: raw JSON payloads per tractate and amud
 - `data/talmud_word_index.sqlite`: SQLite word index
 - `data/summary.json`: corpus totals
@@ -65,17 +68,37 @@ Ordered proximity search:
 python3 search_talmud.py "מאימתי קורין את שמע" --max-gap 2 --max-line-gap 1 --limit 5
 ```
 
-Run the local web app:
+Run the local Node web app:
 
 ```sh
-python3 web_app.py --host 127.0.0.1 --port 8000
+npm install
+npm run dev
 ```
 
-Then open `http://127.0.0.1:8000/` or query the JSON API directly:
+Then open `http://127.0.0.1:3000/` or query the JSON API directly:
 
 ```sh
-curl "http://127.0.0.1:8000/api/search?q=מאימתי+קורין+את+שמע&max_gap=2&max_line_gap=1&limit=5"
+curl "http://127.0.0.1:3000/api/search?q=מאימתי+קורין+את+שמע&max_gap=2&max_line_gap=1&limit=5"
 ```
+
+## Vercel
+
+The project is structured for Vercel:
+
+- `public/index.html` serves the UI
+- `api/search.js` serves the JSON API
+- `vercel.json` adds support for mounting the app under `/talmudSearch`
+
+This means:
+
+- Direct Vercel domain:
+  - `/`
+  - `/api/search`
+- Mounted main-domain prefix:
+  - `/talmudSearch`
+  - `/talmudSearch/api/search`
+
+To mount it under your main domain without creating root routes there, proxy only the `/talmudSearch` prefix to this Vercel project.
 
 ## Notes
 

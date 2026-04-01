@@ -1,0 +1,14 @@
+{
+  "name": "talmud-search",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "vercel-dev": "vercel dev"
+  },
+  "dependencies": {
+    "sql.js": "^1.13.0"
+  }
+}

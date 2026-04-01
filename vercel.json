@@ -1,0 +1,21 @@
+{
+  "rewrites": [
+    {
+      "source": "/talmudSearch",
+      "destination": "/"
+    },
+    {
+      "source": "/talmudSearch/",
+      "destination": "/"
+    },
+    {
+      "source": "/talmudSearch/api/search",
+      "destination": "/api/search"
+    }
+  ],
+  "functions": {
+    "api/search.js": {
+      "runtime": "nodejs22.x"
+    }
+  }
+}
